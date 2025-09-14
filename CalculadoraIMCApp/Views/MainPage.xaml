@@ -1,0 +1,67 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:CalculadoraIMCApp.ViewModels"
+             x:Class="CalculadoraIMCApp.Views.MainPage"
+             Title="Calculadora de IMC">
+
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20" BackgroundColor="#F5F5F5">
+
+            <!-- Título -->
+            <Label Text="Calculadora de IMC"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#333" />
+
+            <!-- Entrada de Peso -->
+            <Entry Placeholder="Peso en kg"
+                   Text="{Binding Peso}"
+                   Keyboard="Numeric"
+                   BackgroundColor="White"
+                   PlaceholderColor="#888"
+                   HeightRequest="50"
+                   Margin="0,5"
+                   HorizontalOptions="FillAndExpand"
+                   />
+
+            <!-- Entrada de Altura -->
+            <Entry Placeholder="Altura en metros"
+                   Text="{Binding Altura}"
+                   Keyboard="Numeric"
+                   BackgroundColor="White"
+                   PlaceholderColor="#888"
+                   HeightRequest="50"
+                   Margin="0,5"
+                   HorizontalOptions="FillAndExpand"
+                   />
+
+            <!-- Botón -->
+            <Button Text="Calcular IMC"
+                    Command="{Binding CalcularIMCCommand}"
+                    BackgroundColor="#6200EE"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    FontAttributes="Bold"
+                    />
+
+            <!-- Resultados -->
+            <Frame BackgroundColor="White" Padding="15" CornerRadius="10" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Resultado:" FontAttributes="Bold" TextColor="#333"/>
+                    <Label Text="{Binding Resultado}" FontSize="18" TextColor="#6200EE"/>
+
+                    <Label Text="Clasificación:" FontAttributes="Bold" TextColor="#333"/>
+                    <Label Text="{Binding Clasificacion}" FontSize="18" TextColor="#D32F2F"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
